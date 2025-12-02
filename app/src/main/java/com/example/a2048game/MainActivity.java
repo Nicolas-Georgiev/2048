@@ -1,5 +1,6 @@
 package com.example.a2048game;
 
+
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -9,7 +10,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        gameView = new GameView(this);
-        setContentView(gameView);
+        setContentView(R.layout.activity_main);
+
+        gameView = findViewById(R.id.gameView);
     }
 }

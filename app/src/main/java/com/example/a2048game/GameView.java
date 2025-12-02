@@ -1,23 +1,35 @@
 package com.example.a2048game;
 
-
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.util.AttributeSet;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 
 /**
  * Vista personalizada para dibujar el tablero y manejar gestos.
+ * Compatible con layouts XML.
  */
 public class GameView extends View {
     private GameLogic logic;
     private Paint paint;
     private GestureDetector gestureDetector;
 
+    // Constructor para uso desde XML
+    public GameView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        init(context);
+    }
+
+    // Constructor para uso programático (opcional)
     public GameView(Context context) {
         super(context);
+        init(context);
+    }
+
+    private void init(Context context) {
         logic = new GameLogic();
         paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         gestureDetector = new GestureDetector(context, new GestureListener());
@@ -58,12 +70,12 @@ public class GameView extends View {
      * Clase interna para detectar gestos de swipe.
      */
     private class GestureListener extends GestureDetector.SimpleOnGestureListener {
-        private static final int SWIPE_THRESHOLD = 20; // más sensible
+        private static final int SWIPE_THRESHOLD = 20;
         private static final int SWIPE_VELOCITY_THRESHOLD = 20;
 
         @Override
         public boolean onDown(MotionEvent e) {
-            return true; // necesario para que onFling se dispare
+            return true;
         }
 
         @Override
@@ -85,11 +97,12 @@ public class GameView extends View {
                     else logic.moveUp();
                 }
             }
-            invalidate(); // redibuja el tablero
+            invalidate();
             return true;
         }
     }
 }
+
 
 
 
